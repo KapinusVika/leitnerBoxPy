@@ -1,0 +1,19 @@
+platform: android
+android:
+  platformName: "Android"
+  deviceName: "emulator-5554"
+  platformVersion: "15"
+  automationName: "UiAutomator2"
+  app: "/Users/viktoriakapinus/Downloads/64.apk"
+  appPackage: "com.floor57.leitnerbox"
+  appActivity: "com.floor57.leitnerbox.MainActivity"
+
+ios:
+  platformName: "iOS"
+  automationName: "XCUITest"
+  platformVersion: "26.2"
+  udid: "00008140-00110D842082201C"
+  app: "/Users/viktoriakapinus/Downloads/66.ipa"
+  bundleId: "com.floor57.leitnerbox"
+
+
