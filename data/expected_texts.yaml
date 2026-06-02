@@ -1,4 +1,4 @@
 welcome_screen:
   journey_text: "Your journey to knowledge begins here — ready?"
-  login_button: "Log In"
-  signup_button: "Sign Up"
+  login_button: "I already have an account"
+  signup_button: "Get Started"

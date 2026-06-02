@@ -11,15 +11,12 @@ def load_config():
         return yaml.safe_load(f)
 
 def get_platform(config):
-    # Сначала пробуем переменную окружения, иначе берем из settings.yaml
     return os.getenv("PLATFORM", config.get("platform", "android")).lower()
 
 def check_ios_device():
-    """Проверяем, виден ли iPhone для ios-deploy"""
     result = subprocess.run(["ios-deploy", "--detect"], capture_output=True, text=True)
     if result.returncode != 0 or not result.stdout.strip():
         raise RuntimeError("iPhone не обнаружен! Проверьте кабель и доверие к Mac.")
-    # Берем первый UDID
     udid = result.stdout.strip().splitlines()[0]
     return udid
 
@@ -31,7 +28,6 @@ def get_driver():
     if platform == "ios":
         caps_config = config["ios"]
 
-        # Если UDID не указан в конфиге, пробуем autodetect
         udid = caps_config.get("udid")
         if not udid:
             udid = check_ios_device()
@@ -63,7 +59,6 @@ def get_driver():
         opts.app_package = caps_config.get("appPackage")
         opts.app_activity = caps_config.get("appActivity")
 
-        # Настройки стабильной работы на Android
         opts.full_reset = False
         opts.no_reset = False
         opts.auto_grant_permissions = True

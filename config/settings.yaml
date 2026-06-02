@@ -4,7 +4,7 @@ android:
   deviceName: "emulator-5554"
   platformVersion: "15"
   automationName: "UiAutomator2"
-  app: "/Users/viktoriakapinus/Downloads/64.apk"
+  app: "/Users/viktoriakapinus/Downloads/69.apk"
   appPackage: "com.floor57.leitnerbox"
   appActivity: "com.floor57.leitnerbox.MainActivity"
 
